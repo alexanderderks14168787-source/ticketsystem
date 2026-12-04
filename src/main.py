@@ -11,8 +11,19 @@ from pathlib import Path
 
 import tickets as tk
 
-# Die Daten liegen im Ordner data/ neben src/ (wird automatisch erstellt).
+# Erst für den ZUSATZ (Speichern in einer Datei) gebraucht.
 DATEI = Path(__file__).parent.parent / "data" / "tickets.json"
+
+# Damit man beim Start gleich etwas sieht. Das Programm arbeitet zuerst nur
+# mit dieser Liste im Speicher (ohne Datei).
+BEISPIEL_TICKETS = [
+    {"id": 1, "titel": "Drucker 2. OG druckt nicht", "beschreibung": "Papierstau",
+     "prioritaet": "Hoch", "status": "Neu", "erstellt": "2026-11-20"},
+    {"id": 2, "titel": "VPN trennt dauernd", "beschreibung": "Homeoffice",
+     "prioritaet": "Normal", "status": "Warten", "erstellt": "2026-11-25"},
+    {"id": 3, "titel": "Neuer Laptop für Lernende", "beschreibung": "",
+     "prioritaet": "Niedrig", "status": "Geschlossen", "erstellt": "2026-11-01"},
+]
 
 
 # ---------------------------------------------------------------------------
@@ -79,15 +90,16 @@ def zeige_menue():
 
 def menue_neues_ticket(alle):
     """TODO: Titel und Beschreibung abfragen (Titel darf nicht leer sein),
-    Priorität mit eingabe_auswahl() wählen, tk.erstelle_ticket() aufrufen,
-    speichern und das neue Ticket anzeigen."""
+    Priorität mit eingabe_auswahl() wählen, tk.erstelle_ticket(...,
+    date.today()) aufrufen und das neue Ticket anzeigen."""
     raise NotImplementedError("menue_neues_ticket ist noch nicht umgesetzt")
 
 
 def menue_status_aendern(alle):
-    """TODO: ID abfragen, Ticket suchen (nicht gefunden: Meldung),
-    nur die ERLAUBTEN neuen Status zur Auswahl anbieten,
-    tk.status_aendern() aufrufen, speichern, Ergebnis melden."""
+    """TODO: Ablauf siehe docs/detail-status-aendern.png
+    ID abfragen, Ticket suchen (nicht gefunden: Meldung),
+    neuen Status mit eingabe_auswahl(text, tk.STATI) wählen,
+    tk.status_aendern() aufrufen (nicht erlaubt: Meldung), Ergebnis melden."""
     raise NotImplementedError("menue_status_aendern ist noch nicht umgesetzt")
 
 
@@ -103,7 +115,8 @@ def menue_filtern(alle):
 
 
 def menue_statistik(alle):
-    """TODO: tk.statistik(alle, date.today()) aufrufen und schön ausgeben."""
+    """TODO: tk.statistik(alle) aufrufen und schön ausgeben.
+    ZUSATZ am Schluss: auch tk.durchschnittsalter_offen(alle, date.today())."""
     raise NotImplementedError("menue_statistik ist noch nicht umgesetzt")
 
 
@@ -112,7 +125,10 @@ def menue_statistik(alle):
 # ---------------------------------------------------------------------------
 
 def main():
-    alle = tk.lade_tickets(DATEI)
+    # Kopie der Beispielliste, damit die Vorlage oben unverändert bleibt.
+    alle = [dict(t) for t in BEISPIEL_TICKETS]
+    # ZUSATZ am Schluss: stattdessen  alle = tk.lade_tickets(DATEI)
+    # und nach jeder Änderung  tk.speichere_tickets(alle, DATEI)
     print(f"{len(alle)} Tickets geladen.")
 
     while True:
@@ -137,7 +153,7 @@ def main():
                 break
         except NotImplementedError as fehler:
             # Nur für die Entwicklung: noch nicht fertige Funktionen
-            # lassen das Programm nicht abstürzen.
+            # lassen das Programm nicht abstürzen. Am Schluss entfernen.
             print(f"[noch offen] {fehler}")
 
 

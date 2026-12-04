@@ -7,6 +7,10 @@ sie mit den Tests in tests/test_tickets.py automatisch prüfen.
 Ein Ticket ist ein Dictionary:
     {"id": 1, "titel": "...", "beschreibung": "...",
      "prioritaet": "Normal", "status": "Neu", "erstellt": "2026-11-27"}
+
+Reihenfolge (Rückmeldung Lehrperson):
+    1. KERN: Das Programm läuft zuerst nur mit einer Liste im Speicher.
+    2. ZUSATZ am Schluss: Speichern in einer Datei und Durchschnittsalter.
 """
 
 import json
@@ -18,6 +22,7 @@ PRIORITAETEN = ["Niedrig", "Normal", "Hoch", "Kritisch"]
 
 # Welcher Status darf in welchen wechseln?
 # Schlüssel = aktueller Status, Wert = Liste der erlaubten neuen Status.
+# Prüfen geht dann ohne lange if-Kette:  neuer in ERLAUBTE_WECHSEL[alter]
 ERLAUBTE_WECHSEL = {
     "Neu": ["In Bearbeitung"],
     "In Bearbeitung": ["Warten", "Gelöst"],
@@ -27,32 +32,13 @@ ERLAUBTE_WECHSEL = {
 }
 
 
-# ---------------------------------------------------------------------------
-# Fertige Beispiel-Funktionen (so sollen auch eure aussehen)
-# ---------------------------------------------------------------------------
-
-def lade_tickets(pfad):
-    """Liest alle Tickets aus der JSON-Datei und gibt sie als Liste zurück.
-
-    Gibt es die Datei noch nicht, wird eine leere Liste zurückgegeben.
-    """
-    datei = Path(pfad)
-    if not datei.exists():
-        return []
-    with open(datei, "r", encoding="utf-8") as f:
-        return json.load(f)
-
-
-def speichere_tickets(tickets, pfad):
-    """Schreibt die Liste aller Tickets in die JSON-Datei."""
-    datei = Path(pfad)
-    datei.parent.mkdir(parents=True, exist_ok=True)
-    with open(datei, "w", encoding="utf-8") as f:
-        json.dump(tickets, f, ensure_ascii=False, indent=2)
-
+# ===========================================================================
+# KERN
+# ===========================================================================
 
 def neue_id(tickets):
-    """Gibt die nächste freie Ticket-ID zurück (höchste ID + 1, sonst 1)."""
+    """Fertiges Beispiel: gibt die nächste freie Ticket-ID zurück
+    (höchste ID + 1, bei leerer Liste 1)."""
     hoechste = 0
     for ticket in tickets:
         if ticket["id"] > hoechste:
@@ -60,11 +46,9 @@ def neue_id(tickets):
     return hoechste + 1
 
 
-# ---------------------------------------------------------------------------
-# TODO: Diese Funktionen setzt ihr selbst um.
-# Reihenfolge-Tipp: von oben nach unten. Nach jeder Funktion die Tests laufen
-# lassen und committen, sobald der passende Test grün ist.
-# ---------------------------------------------------------------------------
+# TODO: Diese Funktionen setzt ihr selbst um. Von oben nach unten.
+# Nach jeder Funktion die Tests laufen lassen und committen, sobald der
+# passende Test grün ist.
 
 def erstelle_ticket(tickets, titel, beschreibung, prioritaet, heute):
     """Erstellt ein neues Ticket, hängt es an die Liste an und gibt es zurück.
@@ -88,8 +72,8 @@ def status_wechsel_erlaubt(alter_status, neuer_status):
     """Gibt True zurück, wenn der Wechsel laut ERLAUBTE_WECHSEL erlaubt ist.
 
     Unbekannte Status (nicht in STATI) sind nie erlaubt.
-    Tipp: zuerst prüfen, ob beide Status bekannt sind, dann im Dictionary
-    nachschauen (verschachteltes if).
+    Tipp: zuerst prüfen, ob beide Status bekannt sind (if), dann mit
+    "in" im Dictionary nachschauen. Keine lange if/elif-Kette nötig.
     """
     raise NotImplementedError("status_wechsel_erlaubt ist noch nicht umgesetzt")
 
@@ -120,6 +104,23 @@ def filtere_tickets(tickets, status=None, prioritaet=None):
     raise NotImplementedError("filtere_tickets ist noch nicht umgesetzt")
 
 
+def statistik(tickets):
+    """Berechnet Kennzahlen und gibt sie als Dictionary zurück:
+
+    {
+        "total": 5,
+        "offen": 3,          # alle ausser "Gelöst" und "Geschlossen"
+        "erledigt": 2,       # "Gelöst" oder "Geschlossen"
+        "pro_prioritaet": {"Niedrig": 1, "Normal": 2, "Hoch": 1, "Kritisch": 1},
+    }
+    """
+    raise NotImplementedError("statistik ist noch nicht umgesetzt")
+
+
+# ===========================================================================
+# ZUSATZ: erst einbauen, wenn der KERN fertig ist und alle Kern-Tests grün sind
+# ===========================================================================
+
 def alter_in_tagen(ticket, heute):
     """Gibt zurück, wie viele Tage das Ticket alt ist.
 
@@ -129,16 +130,27 @@ def alter_in_tagen(ticket, heute):
     raise NotImplementedError("alter_in_tagen ist noch nicht umgesetzt")
 
 
-def statistik(tickets, heute):
-    """Berechnet Kennzahlen und gibt sie als Dictionary zurück:
-
-    {
-        "total": 5,
-        "offen": 3,          # alle ausser "Gelöst" und "Geschlossen"
-        "erledigt": 2,       # "Gelöst" oder "Geschlossen"
-        "pro_prioritaet": {"Niedrig": 1, "Normal": 2, "Hoch": 1, "Kritisch": 1},
-        "durchschnittsalter_offen": 4.5,   # in Tagen, 0 wenn keine offenen
-    }
-    Rundet das Durchschnittsalter auf 1 Nachkommastelle (round(x, 1)).
+def durchschnittsalter_offen(tickets, heute):
+    """Durchschnittliches Alter der offenen Tickets in Tagen, gerundet auf
+    1 Nachkommastelle (round(x, 1)). Gibt 0 zurück, wenn keine offen sind.
+    Nutzt alter_in_tagen().
     """
-    raise NotImplementedError("statistik ist noch nicht umgesetzt")
+    raise NotImplementedError("durchschnittsalter_offen ist noch nicht umgesetzt")
+
+
+def lade_tickets(pfad):
+    """Fertig: liest alle Tickets aus der JSON-Datei und gibt sie als Liste
+    zurück. Gibt es die Datei noch nicht, kommt eine leere Liste zurück."""
+    datei = Path(pfad)
+    if not datei.exists():
+        return []
+    with open(datei, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def speichere_tickets(tickets, pfad):
+    """Fertig: schreibt die Liste aller Tickets in die JSON-Datei."""
+    datei = Path(pfad)
+    datei.parent.mkdir(parents=True, exist_ok=True)
+    with open(datei, "w", encoding="utf-8") as f:
+        json.dump(tickets, f, ensure_ascii=False, indent=2)

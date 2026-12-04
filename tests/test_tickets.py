@@ -3,8 +3,8 @@
 Ausführen:  python -m unittest discover -s tests -v
 
 Am Anfang sind viele Tests rot (ERROR/FAIL), weil die Funktionen noch fehlen.
-Ziel: einen Test nach dem anderen grün machen und jeweils committen.
-Eigene Tests dürft ihr gerne ergänzen.
+Ziel: zuerst alle KERN-Tests grün machen, erst danach die ZUSATZ-Tests.
+Jeweils committen, sobald ein Test grün ist. Eigene Tests dürft ihr ergänzen.
 """
 
 import sys
@@ -33,7 +33,11 @@ def beispiel_tickets():
     ]
 
 
-class TestFertigeFunktionen(unittest.TestCase):
+# ===========================================================================
+# KERN
+# ===========================================================================
+
+class TestKernNeueId(unittest.TestCase):
 
     def test_neue_id_leere_liste(self):
         self.assertEqual(tk.neue_id([]), 1)
@@ -41,17 +45,8 @@ class TestFertigeFunktionen(unittest.TestCase):
     def test_neue_id_hoechste_plus_eins(self):
         self.assertEqual(tk.neue_id(beispiel_tickets()), 6)
 
-    def test_speichern_und_laden(self):
-        with tempfile.TemporaryDirectory() as ordner:
-            pfad = Path(ordner) / "t.json"
-            tk.speichere_tickets(beispiel_tickets(), pfad)
-            self.assertEqual(tk.lade_tickets(pfad), beispiel_tickets())
 
-    def test_laden_ohne_datei(self):
-        self.assertEqual(tk.lade_tickets("gibt/es/nicht.json"), [])
-
-
-class TestErstellenUndFinden(unittest.TestCase):
+class TestKernErstellenUndFinden(unittest.TestCase):
 
     def test_erstelle_ticket(self):
         liste = beispiel_tickets()
@@ -68,7 +63,7 @@ class TestErstellenUndFinden(unittest.TestCase):
         self.assertIsNone(tk.finde_ticket(beispiel_tickets(), 99))
 
 
-class TestStatus(unittest.TestCase):
+class TestKernStatus(unittest.TestCase):
 
     def test_erlaubter_wechsel(self):
         self.assertTrue(tk.status_wechsel_erlaubt("Neu", "In Bearbeitung"))
@@ -88,7 +83,7 @@ class TestStatus(unittest.TestCase):
         self.assertEqual(ticket["status"], "Gelöst")
 
 
-class TestPrioritaet(unittest.TestCase):
+class TestKernPrioritaet(unittest.TestCase):
 
     def test_prioritaet_aendern(self):
         ticket = beispiel_tickets()[0]
@@ -105,7 +100,7 @@ class TestPrioritaet(unittest.TestCase):
         self.assertFalse(tk.prioritaet_aendern(ticket, "Hoch"))
 
 
-class TestFiltern(unittest.TestCase):
+class TestKernFiltern(unittest.TestCase):
 
     def test_ohne_filter_alle(self):
         self.assertEqual(len(tk.filtere_tickets(beispiel_tickets())), 3)
@@ -119,24 +114,49 @@ class TestFiltern(unittest.TestCase):
         self.assertEqual(ids, [2])
 
 
-class TestStatistik(unittest.TestCase):
-
-    def test_alter_in_tagen(self):
-        self.assertEqual(tk.alter_in_tagen(beispiel_tickets()[0], HEUTE), 7)
+class TestKernStatistik(unittest.TestCase):
 
     def test_statistik(self):
-        s = tk.statistik(beispiel_tickets(), HEUTE)
+        s = tk.statistik(beispiel_tickets())
         self.assertEqual(s["total"], 3)
         self.assertEqual(s["offen"], 2)
         self.assertEqual(s["erledigt"], 1)
         self.assertEqual(s["pro_prioritaet"]["Normal"], 2)
         self.assertEqual(s["pro_prioritaet"]["Kritisch"], 0)
-        self.assertEqual(s["durchschnittsalter_offen"], 4.5)   # (7 + 2) / 2
 
     def test_statistik_leer(self):
-        s = tk.statistik([], HEUTE)
+        s = tk.statistik([])
         self.assertEqual(s["total"], 0)
-        self.assertEqual(s["durchschnittsalter_offen"], 0)
+        self.assertEqual(s["offen"], 0)
+
+
+# ===========================================================================
+# ZUSATZ
+# ===========================================================================
+
+class TestZusatzAlter(unittest.TestCase):
+
+    def test_alter_in_tagen(self):
+        self.assertEqual(tk.alter_in_tagen(beispiel_tickets()[0], HEUTE), 7)
+
+    def test_durchschnittsalter_offen(self):
+        # offen sind #1 (7 Tage) und #2 (2 Tage) -> (7 + 2) / 2 = 4.5
+        self.assertEqual(tk.durchschnittsalter_offen(beispiel_tickets(), HEUTE), 4.5)
+
+    def test_durchschnittsalter_leer(self):
+        self.assertEqual(tk.durchschnittsalter_offen([], HEUTE), 0)
+
+
+class TestZusatzDatei(unittest.TestCase):
+
+    def test_speichern_und_laden(self):
+        with tempfile.TemporaryDirectory() as ordner:
+            pfad = Path(ordner) / "t.json"
+            tk.speichere_tickets(beispiel_tickets(), pfad)
+            self.assertEqual(tk.lade_tickets(pfad), beispiel_tickets())
+
+    def test_laden_ohne_datei(self):
+        self.assertEqual(tk.lade_tickets("gibt/es/nicht.json"), [])
 
 
 if __name__ == "__main__":

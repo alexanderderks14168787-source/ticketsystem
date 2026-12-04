@@ -27,7 +27,8 @@ python src/main.py
 ```
 
 Unter Windows geht auch ein Doppelklick auf `start.bat`.
-Die Tickets werden in `data/tickets.json` gespeichert. Der Ordner wird beim ersten Speichern automatisch erstellt.
+Beim Start sind 3 Beispiel-Tickets geladen. Das Programm arbeitet mit einer Liste im Speicher.
+Speichern in `data/tickets.json` ist ein Zusatz, der am Schluss eingebaut wird.
 
 ## Tests ausführen
 
@@ -47,7 +48,8 @@ Auf GitHub: **Code → Download ZIP**, entpacken, im entpackten Ordner wie oben 
 |---|---|
 | Teil 1: Abgegebenes Konzept (Word) | [docs/Projekt01_Planung_Konzept_Gruppe2.docx](docs/Projekt01_Planung_Konzept_Gruppe2.docx) |
 | Teil 1: Idee, Ziel, Komplexitätsstufe | [docs/teil1-konzept.md](docs/teil1-konzept.md) |
-| Teil 1: Ablaufplan (Aktivitätsdiagramm) | [docs/teil1-konzept.md](docs/teil1-konzept.md#ablaufplan) |
+| Teil 1: Ablaufplan Hauptmenü | [docs/ablaufplan.png](docs/ablaufplan.png) |
+| Teil 1: Detaildiagramm "Status ändern" | [docs/detail-status-aendern.png](docs/detail-status-aendern.png) |
 | Teil 1: Kontrollstrukturen und Funktionen erklärt | [docs/teil1-konzept.md](docs/teil1-konzept.md#kontrollstrukturen-und-funktionen) |
 | Teil 2: Entwicklungsprozess (Versionen, Änderungen) | Commit-Historie und Tags (`v0.1-konzept`, `v1.0-abgabe`) |
 | Teil 2: Tests | [tests/test_tickets.py](tests/test_tickets.py) |
@@ -63,6 +65,7 @@ Auf GitHub: **Code → Download ZIP**, entpacken, im entpackten Ordner wie oben 
 | Funktionen mit Parametern und Rückgabewerten | alle Funktionen in `src/tickets.py` |
 | Verschachtelte Kontrollstrukturen | `status_wechsel_erlaubt`, `statistik`, Menü in `main.py` |
 | Mehrere Schleifen | Menüschleife, Eingabekontrolle, Filtern, Statistik |
-| Listen und Dictionaries | Liste aller Tickets, jedes Ticket ist ein Dictionary, `ERLAUBTE_WECHSEL` |
+| Listen und Dictionaries | Liste aller Tickets, jedes Ticket ist ein Dictionary, `ERLAUBTE_WECHSEL` (Prüfung mit `in` statt if-Kette) |
+| Zusatz | Speichern als JSON-Datei, Durchschnittsalter mit `datetime` |
 | Mehrere Benutzerpfade | Menü mit 6 Optionen |
 | Eingabekontrolle, Wiederholung | `eingabe_zahl`, `eingabe_auswahl` |

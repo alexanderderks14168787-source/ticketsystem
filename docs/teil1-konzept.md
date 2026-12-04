@@ -1,5 +1,7 @@
 # Teil 1: Konzept und Planung
 
+**Angestrebte Komplexitätsstufe: 6**
+
 > **ENTWURF.** Diesen Text in euren eigenen Worten neu schreiben. Bewertet wird
 > "in eigenen Worten, plausibel". Danach diesen Hinweis löschen.
 
@@ -82,6 +84,21 @@ flowchart TD
     J --> C
 ```
 
+## Detaildiagramm: Status ändern
+
+Der spannendste Teil mit zwei Prüfungen: *Ticket vorhanden?* und *Wechsel erlaubt?*
+
+![Detaildiagramm Status ändern](detail-status-aendern.png)
+
+Die erlaubten Wechsel stehen im Dictionary `ERLAUBTE_WECHSEL`. Die Prüfung ist dann
+nur noch `neuer_status in ERLAUBTE_WECHSEL[alter_status]`, ohne lange if-Kette.
+
+## Reihenfolge der Umsetzung
+
+1. **Kern:** Das Programm läuft mit einer Liste im Speicher (Beispiel-Tickets beim Start).
+2. **Zusatz am Schluss:** Speichern in einer JSON-Datei und durchschnittliches Alter
+   der offenen Tickets (Datumsrechnung mit `datetime`).
+
 ## Kontrollstrukturen und Funktionen
 
 | Wo | Kontrollstruktur | Wozu |
@@ -94,8 +111,8 @@ flowchart TD
 
 | Funktion | Parameter | Rückgabe |
 |---|---|---|
-| `lade_tickets` | Dateipfad | Liste von Tickets |
-| `speichere_tickets` | Liste, Dateipfad | nichts |
+| `lade_tickets` (Zusatz) | Dateipfad | Liste von Tickets |
+| `speichere_tickets` (Zusatz) | Liste, Dateipfad | nichts |
 | `neue_id` | Liste | nächste freie ID (int) |
 | `erstelle_ticket` | Liste, Titel, Beschreibung, Priorität, Datum | neues Ticket (dict) |
 | `finde_ticket` | Liste, ID | Ticket oder `None` |
@@ -103,7 +120,8 @@ flowchart TD
 | `status_aendern` | Ticket, neuer Status | `True` / `False` |
 | `prioritaet_aendern` | Ticket, neue Priorität | `True` / `False` |
 | `filtere_tickets` | Liste, Status, Priorität | gefilterte Liste |
-| `alter_in_tagen` | Ticket, heutiges Datum | Anzahl Tage (int) |
-| `statistik` | Liste, heutiges Datum | Dictionary mit Kennzahlen |
+| `statistik` | Liste | Dictionary mit Kennzahlen |
+| `alter_in_tagen` (Zusatz) | Ticket, heutiges Datum | Anzahl Tage (int) |
+| `durchschnittsalter_offen` (Zusatz) | Liste, heutiges Datum | Tage (float) |
 | `eingabe_zahl` | Text, Minimum, Maximum | gültige Zahl (int) |
 | `eingabe_auswahl` | Text, Liste von Optionen | gewählte Option (str) |
