@@ -1,6 +1,5 @@
 # Devlog (Reflexion während der Arbeit)
 
-Pro Lektion 3 bis 5 Zeilen. Ehrlich schreiben, auch was nicht geklappt hat.
 
 ## Lektion 1 (Datum)
 - **Ziel:**
