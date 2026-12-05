@@ -1,11 +1,4 @@
-"""Automatische Tests für src/tickets.py.
-
-Ausführen:  python -m unittest discover -s tests -v
-
-Am Anfang sind viele Tests rot (ERROR/FAIL), weil die Funktionen noch fehlen.
-Ziel: zuerst alle KERN-Tests grün machen, erst danach die ZUSATZ-Tests.
-Jeweils committen, sobald ein Test grün ist. Eigene Tests dürft ihr ergänzen.
-"""
+"""Automatische Tests für src/tickets.py."""
 
 import sys
 import tempfile
@@ -13,10 +6,9 @@ import unittest
 from datetime import date
 from pathlib import Path
 
-# Damit "import tickets" den Ordner src/ findet
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
-import tickets as tk  # noqa: E402
+import tickets as tk
 
 HEUTE = date(2026, 11, 27)
 
@@ -32,10 +24,6 @@ def beispiel_tickets():
          "status": "Geschlossen", "erstellt": "2026-11-01"},
     ]
 
-
-# ===========================================================================
-# KERN
-# ===========================================================================
 
 class TestKernNeueId(unittest.TestCase):
 
@@ -76,7 +64,7 @@ class TestKernStatus(unittest.TestCase):
         self.assertFalse(tk.status_wechsel_erlaubt("Quatsch", "Neu"))
 
     def test_status_aendern(self):
-        ticket = beispiel_tickets()[1]          # Status "Warten"
+        ticket = beispiel_tickets()[1]
         self.assertFalse(tk.status_aendern(ticket, "Geschlossen"))
         self.assertEqual(ticket["status"], "Warten")
         self.assertTrue(tk.status_aendern(ticket, "Gelöst"))
@@ -130,17 +118,12 @@ class TestKernStatistik(unittest.TestCase):
         self.assertEqual(s["offen"], 0)
 
 
-# ===========================================================================
-# ZUSATZ
-# ===========================================================================
-
 class TestZusatzAlter(unittest.TestCase):
 
     def test_alter_in_tagen(self):
         self.assertEqual(tk.alter_in_tagen(beispiel_tickets()[0], HEUTE), 7)
 
     def test_durchschnittsalter_offen(self):
-        # offen sind #1 (7 Tage) und #2 (2 Tage) -> (7 + 2) / 2 = 4.5
         self.assertEqual(tk.durchschnittsalter_offen(beispiel_tickets(), HEUTE), 4.5)
 
     def test_durchschnittsalter_leer(self):
