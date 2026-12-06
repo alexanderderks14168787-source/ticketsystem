@@ -107,7 +107,13 @@ def alter_in_tagen(ticket, heute):
  
 def durchschnittsalter_offen(tickets, heute):
     """Durchschnittliches Alter der offenen Tickets in Tagen (1 Nachkommastelle)."""
-    raise NotImplementedError("durchschnittsalter_offen ist noch nicht umgesetzt")
+    alter_liste = []
+    for ticket in tickets:
+        if ticket["status"] not in ERLEDIGT:
+            alter_liste.append(alter_in_tagen(ticket, heute))
+    if len(alter_liste) == 0:
+        return 0
+    return round(sum(alter_liste) / len(alter_liste), 1)
  
  
 def lade_tickets(pfad):
