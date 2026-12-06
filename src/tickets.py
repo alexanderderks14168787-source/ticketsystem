@@ -27,12 +27,24 @@ def neue_id(tickets):
 
 def erstelle_ticket(tickets, titel, beschreibung, prioritaet, heute):
     """Erstellt ein neues Ticket, hängt es an die Liste an und gibt es zurück."""
-    raise NotImplementedError("erstelle_ticket ist noch nicht umgesetzt")
+    ticket = {
+        "id": neue_id(tickets),
+        "titel": titel,
+        "beschreibung": beschreibung,
+        "prioritaet": prioritaet,
+        "status": "Neu",
+        "erstellt": heute.isoformat(),
+    }
+    tickets.append(ticket)
+    return ticket
 
 
 def finde_ticket(tickets, ticket_id):
     """Gibt das Ticket mit der passenden ID zurück, sonst None."""
-    raise NotImplementedError("finde_ticket ist noch nicht umgesetzt")
+    for ticket in tickets:
+        if ticket["id"] == ticket_id:
+            return ticket
+    return None
 
 
 def status_wechsel_erlaubt(alter_status, neuer_status):
