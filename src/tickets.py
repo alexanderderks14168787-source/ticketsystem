@@ -51,17 +51,28 @@ def finde_ticket(tickets, ticket_id):
  
 def status_wechsel_erlaubt(alter_status, neuer_status):
     """Gibt True zurück, wenn der Wechsel laut ERLAUBTE_WECHSEL erlaubt ist."""
-    raise NotImplementedError("status_wechsel_erlaubt ist noch nicht umgesetzt")
+    if alter_status in STATI and neuer_status in STATI:
+        if neuer_status in ERLAUBTE_WECHSEL[alter_status]:
+            return True
+    return False
  
  
 def status_aendern(ticket, neuer_status):
     """Ändert den Status, falls erlaubt."""
-    raise NotImplementedError("status_aendern ist noch nicht umgesetzt")
+    if status_wechsel_erlaubt(ticket["status"], neuer_status):
+        ticket["status"] = neuer_status
+        return True
+    return False
  
  
 def prioritaet_aendern(ticket, neue_prioritaet):
     """Ändert die Priorität, falls sie in PRIORITAETEN vorkommt."""
-    raise NotImplementedError("prioritaet_aendern ist noch nicht umgesetzt")
+    if ticket["status"] == "Geschlossen":
+        return False
+    if neue_prioritaet not in PRIORITAETEN:
+        return False
+    ticket["prioritaet"] = neue_prioritaet
+    return True
  
  
 def filtere_tickets(tickets, status=None, prioritaet=None):
