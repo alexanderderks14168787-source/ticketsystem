@@ -2,9 +2,6 @@
 
 **Angestrebte Komplexitätsstufe: 6**
 
-> **ENTWURF.** Diesen Text in euren eigenen Worten neu schreiben. Bewertet wird
-> "in eigenen Worten, plausibel". Danach diesen Hinweis löschen.
-
 ## Idee und Ziel
 
 **Problem:** Im IT-Support kommen viele Anfragen gleichzeitig. Ohne System geht vergessen,

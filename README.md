@@ -4,10 +4,9 @@ Projektarbeit Python «Mein erstes interaktives Programm»
 
 | | |
 |---|---|
-| Namen | _Name 1, Name 2_ |
-| Klasse | _..._ |
+| Namen | Alexander Derks, Andrin Ziegler |
+| Klasse | 5IP26b, Modul 319 |
 | Gewählte Komplexitätsstufe | **6** |
-| Abgabedatum | _..._ |
 
 Ein kleines Ticketsystem für die Konsole, wie ein IT-Support es braucht: Tickets erfassen,
 Status und Priorität ändern, filtern und eine Statistik anzeigen. Die Tickets werden lokal
@@ -27,8 +26,8 @@ python src/main.py
 ```
 
 Unter Windows geht auch ein Doppelklick auf `start.bat`.
-Beim Start sind 3 Beispiel-Tickets geladen. Das Programm arbeitet mit einer Liste im Speicher.
-Speichern in `data/tickets.json` ist ein Zusatz, der am Schluss eingebaut wird.
+Beim ersten Start sind 3 Beispiel-Tickets geladen. Jede Änderung wird in `data/tickets.json`
+gespeichert und beim nächsten Start wieder geladen.
 
 ## Tests ausführen
 
@@ -51,12 +50,11 @@ Auf GitHub: **Code → Download ZIP**, entpacken, im entpackten Ordner wie oben 
 | Teil 1: Ablaufplan Hauptmenü | [docs/ablaufplan.png](docs/ablaufplan.png) |
 | Teil 1: Detaildiagramm "Status ändern" | [docs/detail-status-aendern.png](docs/detail-status-aendern.png) |
 | Teil 1: Kontrollstrukturen und Funktionen erklärt | [docs/teil1-konzept.md](docs/teil1-konzept.md#kontrollstrukturen-und-funktionen) |
-| Teil 2: Entwicklungsprozess (Versionen, Änderungen) | Commit-Historie und Tags (`v0.1-konzept`, `v1.0-abgabe`) |
+| Teil 2: Entwicklungsprozess (Versionen, Änderungen) | Commit-Historie |
 | Teil 2: Tests | [tests/test_tickets.py](tests/test_tickets.py) |
-| Teil 2: Eigenständige Problemlösung | GitHub Issues (geschlossene Issues) |
+| Teil 2: Eigenständige Problemlösung | [docs/devlog.md](docs/devlog.md) (Problem und Lösung pro Lektion) |
 | Teil 2: Reflexion während der Arbeit | [docs/devlog.md](docs/devlog.md) |
 | Teil 2: Programmcode | [src/main.py](src/main.py) (Menü), [src/tickets.py](src/tickets.py) (Logik) |
-| Screenshots | [docs/screenshots/](docs/screenshots/) |
 
 ## Merkmale Stufe 6 im Code
 
