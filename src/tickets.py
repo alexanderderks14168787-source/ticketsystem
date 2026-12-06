@@ -100,7 +100,9 @@ def statistik(tickets):
  
 def alter_in_tagen(ticket, heute):
     """Gibt zurück, wie viele Tage das Ticket alt ist."""
-    raise NotImplementedError("alter_in_tagen ist noch nicht umgesetzt")
+    erstellt = date.fromisoformat(ticket["erstellt"])
+    differenz = heute - erstellt
+    return differenz.days
  
  
 def durchschnittsalter_offen(tickets, heute):
