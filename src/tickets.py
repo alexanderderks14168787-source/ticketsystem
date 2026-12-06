@@ -64,7 +64,17 @@ def prioritaet_aendern(ticket, neue_prioritaet):
 
 def filtere_tickets(tickets, status=None, prioritaet=None):
     """Gibt eine NEUE Liste mit den passenden Tickets zurück."""
-    raise NotImplementedError("filtere_tickets ist noch nicht umgesetzt")
+    ergebnis = []
+    for ticket in tickets:
+        passt = True
+        if status is not None and ticket["status"] != status:
+            passt = False
+        if prioritaet is not None and ticket["prioritaet"] != prioritaet:
+            passt = False
+        if passt:
+            ergebnis.append(ticket)
+    return ergebnis
+  
 
 
 def statistik(tickets):
