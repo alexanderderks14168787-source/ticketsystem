@@ -56,6 +56,21 @@ Auf GitHub: **Code → Download ZIP**, entpacken, im entpackten Ordner wie oben 
 | Teil 2: Reflexion während der Arbeit | [docs/devlog.md](docs/devlog.md) |
 | Teil 2: Programmcode | [src/main.py](src/main.py) (Menü), [src/tickets.py](src/tickets.py) (Logik) |
 | Teil 2: Programmaufbau, alle Funktionen kurz erklärt | [Abschnitt Programmaufbau](#programmaufbau) |
+| Screenshots vom laufenden Programm | [Abschnitt Screenshots](#screenshots), Bilder in [docs/screenshots/](docs/screenshots/) |
+
+## Screenshots
+
+**Ticketliste** (Menü 1): alle Tickets mit Status, Priorität, Datum und Titel.
+
+![Ticketliste](docs/screenshots/01-ticketliste.png)
+
+**Statuswechsel nicht erlaubt** (Menü 3): Ticket 2 steht auf "Warten" und darf nicht direkt auf "Geschlossen". Das Programm zeigt, welche Wechsel erlaubt sind.
+
+![Status nicht erlaubt](docs/screenshots/02-status-nicht-erlaubt.png)
+
+**Statistik** (Menü 6): total, offen, erledigt, pro Priorität und Durchschnittsalter der offenen Tickets.
+
+![Statistik](docs/screenshots/03-statistik.png)
 
 ## Programmaufbau
 
